@@ -4,11 +4,11 @@ import type {
   RecommendationRequest,
 } from "../types/api";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").trim().replace(/\/+$/, "");
 
 function buildUrl(path: string): string {
-  // In local dev without an explicit base URL, use relative /api path for Vite proxy.
-  if (!API_BASE_URL || API_BASE_URL === "http://localhost:3000") {
+  // Use relative /api path for Vite proxy only when VITE_API_BASE_URL is unset/empty.
+  if (!API_BASE_URL) {
     return path;
   }
   return `${API_BASE_URL}${path}`;
